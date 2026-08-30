@@ -641,6 +641,7 @@ document.getElementById('imageFileInput').addEventListener('change', (e) => {
   reader.onload = ev => {
     refImageDataUrl = ev.target.result;
     document.getElementById('refImageThumb').src = refImageDataUrl;
+    document.getElementById('refImageThumb').alt = file.name;
     document.getElementById('refImageName').textContent = file.name;
     document.getElementById('refImagePreview').classList.remove('hidden');
   };

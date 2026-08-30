@@ -1,0 +1,59 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon128.png",
+         "16": "icons/icon16.png",
+         "32": "icons/icon32.png",
+         "48": "icons/icon48.png"
+      },
+      "default_title": "AutoFlow"
+   },
+   "author": "Waleed",
+   "background": {
+      "service_worker": "src/background.js",
+      "type": "module"
+   },
+   "commands": {
+      "open-sidepanel": {
+         "description": "Open Hukam Flow side panel",
+         "suggested_key": {
+            "default": "Alt+Shift+F",
+            "mac": "Alt+Shift+F"
+         }
+      },
+      "toggle-run": {
+         "description": "Start / Pause the queue",
+         "suggested_key": {
+            "default": "Alt+Shift+R",
+            "mac": "Alt+Shift+R"
+         }
+      }
+   },
+   "content_scripts": [ {
+      "all_frames": false,
+      "js": [ "src/content.js" ],
+      "matches": [ "https://labs.google/fx/*", "https://labs.google.com/fx/*", "https://flow.google.com/*" ],
+      "run_at": "document_start"
+   } ],
+   "description": "Waleed's private batch automation for Google Flow AI generation. Auto-run, monitor progress, and download results — all from a sleek side panel.",
+   "host_permissions": [ "https://labs.google/*", "https://labs.google.com/*", "https://flow.google.com/*", "https://aisandbox-pa.googleapis.com/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8MxV2K0XN8/kXsuWZrp9NP/rxbWB+tHRxlVUe4+TeXmfxb0roPKK+LRECIQvVQht+3/yZZcB9OJx8KywLqpgQnmQN/ckvtxzE5bGfoOzszhisDABsk73BFoAkUN0nN8pzWoqB6R1MqNXBDfPIFztL1Shp4GscMsRW8Vs40ox1VDXJ8oObxNLcGt42tOkTur9Mr1c0UlL1FkDKcZqif47gQcAcvHs4fWWZbnEb5JfsiVarUN4pHi4+0VmZV85ez883qgJ/d/e/9NPtMm1EAC14LZuuwsx5BVjy4XUn+pyf+oB49RxB9DxO9jK6Hvbo4qAClJBQWs3OkLuH6k5+fKb1QIDAQAB",
+   "manifest_version": 3,
+   "name": "Hukam Flow — Waleed's Batch Automation",
+   "permissions": [ "storage", "scripting", "sidePanel", "downloads", "debugger" ],
+   "side_panel": {
+      "default_path": "sidepanel/sidepanel.html"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.0.0",
+   "web_accessible_resources": [ {
+      "matches": [ "https://labs.google/*", "https://labs.google.com/*" ],
+      "resources": [ "src/page-hook.js", "src/flow-dom.js" ]
+   } ]
+}

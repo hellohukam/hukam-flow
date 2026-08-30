@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hukam Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('autoflow_theme') || 'system';
+        const dark = stored === 'dark' || (stored === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.themeChoice = stored;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css?v=13" />
+</head>
+<body>
+
+<!-- ─── Header ─── -->
+<header class="header">
+  <div class="header-glow" aria-hidden="true"></div>
+  <div class="logo">
+    <span class="logo-mark">
+      <svg class="logo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="url(#logo-g)" stroke="url(#logo-g)" stroke-width="0.5" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7DD3FC"/>
+            <stop offset="100%" stop-color="#EC4899"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </span>
+    <span class="logo-text">Hukam Flow</span>
+  </div>
+  <div class="header-actions">
+    <button class="guide-btn theme-btn" id="btnTheme" title="Theme: System" aria-label="Change theme">
+      <svg class="theme-icon theme-system" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2h-5v2h3v2H8v-2h3v-2H6c-1.1 0-2-.9-2-2V5zm2 0v9h12V5H6z"/></svg>
+      <svg class="theme-icon theme-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zM1 13h3v-2H1v2zm10-12h2v3h-2V1zm9.45 3.46l-1.41-1.41-1.8 1.79 1.42 1.42 1.79-1.8zM17.24 19.16l1.8 1.79 1.41-1.41-1.79-1.8-1.42 1.42zM20 11v2h3v-2h-3zM12 6a6 6 0 100 12 6 6 0 000-12zm-1 14h2v3h-2v-3zM3.55 19.54l1.41 1.41 1.8-1.79-1.42-1.42-1.79 1.8z"/></svg>
+      <svg class="theme-icon theme-dark" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.6A8.3 8.3 0 119.4 3 7 7 0 0021 14.6z"/></svg>
+    </button>
+    <button class="guide-btn" id="btnGuide" title="Setup guide" aria-label="Setup guide">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+    </button>
+    <div class="status-badge" id="statusBadge">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Idle</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── No-tab banner ─── -->
+<div class="banner hidden" id="noBanner">
+  <svg class="banner-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+  <span>Open <a href="https://labs.google/flow" target="_blank">labs.google/flow</a> to enable automation</span>
+</div>
+
+<!-- ─── Controls ─── -->
+<div class="controls">
+  <button class="run-btn" id="btnStart">
+    <i class="run-btn-sheen" aria-hidden="true"></i>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <span>Run Queue</span>
+  </button>
+  <button class="ctrl-btn" id="btnPause" disabled title="Pause">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    <span class="ctrl-label" id="pauseLabel">Pause</span>
+  </button>
+  <button class="ctrl-btn ctrl-stop" id="btnStop" disabled title="Stop">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
+  </button>
+</div>
+
+<!-- ─── Progress bar ─── -->
+<div class="prog-wrap hidden" id="progressWrap">
+  <div class="prog-track">
+    <div class="prog-fill" id="progressBar"></div>
+  </div>
+  <div class="prog-label" id="progressLabel">Generating…</div>
+</div>
+
+<!-- ─── Tabs ─── -->
+<nav class="tabs">
+  <button class="tab active" data-tab="queue">
+    <span class="tab-label">Queue</span>
+    <span class="tab-badge" id="queueBadge">0</span>
+  </button>
+  <button class="tab" data-tab="history">
+    <span class="tab-label">History</span>
+    <span class="tab-badge" id="historyBadge">0</span>
+  </button>
+  <button class="tab" data-tab="settings">
+    <span class="tab-label">Settings</span>
+  </button>
+  <div class="tab-indicator"></div>
+</nav>
+
+<!-- ════════════════════════════════ TAB: QUEUE ════════════════════════════ -->
+<div class="tab-content active" id="tab-queue">
+
+  <!-- Add prompt composer -->
+  <div class="composer" id="addForm">
+
+    <!-- Mode pills -->
+    <div class="mode-pills mode-pills-grid">
+      <button class="mode-pill active" data-mode="textToImage" title="Generate images from your prompts">
+        <span class="mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3.5 17l4.8-4 3.2 2.5L15 12l5.5 5"/></svg></span>
+        <span class="mode-txt">Prompt → Image</span>
+      </button>
+      <button class="mode-pill" data-mode="textToVideo" title="Generate videos from your prompts">
+        <span class="mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg></span>
+        <span class="mode-txt">Prompt → Video</span>
+      </button>
+      <button class="mode-pill" data-mode="imageToVideo" title="Generate videos from your images">
+        <span class="mode-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8" cy="9.5" r="1.4"/><path d="M3.5 16l4-3.2 2.6 2"/><path d="M13.3 11.4v5.2l4.2-2.6z"/></svg></span>
+        <span class="mode-txt">Image → Video</span>
+      </button>
+    </div>
+
+    <!-- Model selector (options swap per mode) -->
+    <div class="model-row">
+      <label class="model-label" for="modelSelect">Model</label>
+      <select class="s-select model-select" id="modelSelect"></select>
+      <button type="button" class="model-refresh" id="refreshModelsBtn" title="Read the current model list from Flow">↻</button>
+    </div>
+
+    <!-- Textarea -->
+    <div class="composer-input-wrap" id="composerInputWrap">
+      <textarea class="composer-input" id="promptInput"
+        placeholder="Describe your generation…"
+        rows="3"></textarea>
+    </div>
+
+    <!-- Reference image preview (hidden until attached) -->
+    <div class="ref-preview hidden" id="refImagePreview">
+      <img id="refImageThumb" class="ref-thumb" src="" alt="" />
+      <span id="refImageName" class="ref-name"></span>
+      <button class="ref-clear" id="btnClearImage" title="Remove">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <!-- Composer actions -->
+    <div class="composer-actions">
+      <button class="ghost-btn" id="btnAttachImage" title="Attach reference image">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <span>Image</span>
+      </button>
+      <input type="file" id="imageFileInput" accept="image/*" class="sr-only" />
+      <div class="spacer"></div>
+      <button class="ghost-btn" id="btnBulkImport" title="Bulk import prompts">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+        <span>Bulk</span>
+      </button>
+      <button class="ghost-btn icon-only" id="btnExportQueue" title="Export queue as JSON">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      </button>
+      <button class="primary-btn" id="btnAddToQueue">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        <span>Add</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Queue toolbar -->
+  <div class="list-bar" id="queueToolbar">
+    <span class="list-count" id="queueCountLabel">0 prompts</span>
+    <div class="list-bar-actions">
+      <button class="text-btn" id="btnClearDone">Clear done</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="text-btn danger" id="btnClearQueue">Clear all</button>
+    </div>
+  </div>
+
+  <!-- Queue list -->
+  <ul class="item-list" id="queueList" role="list">
+    <li class="empty-state" id="queueEmpty">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5h7M3 12h13M3 19h9"/>
+          <path d="M16 17l3 3 5-6" opacity="0.55"/>
+        </svg>
+      </div>
+      <p class="empty-title">Queue is empty</p>
+      <p class="empty-sub">Add prompts above · <kbd>⌘↵</kbd> to add quickly</p>
+    </li>
+  </ul>
+
+</div>
+
+<!-- ════════════════════════════════ TAB: HISTORY ═════════════════════════ -->
+<div class="tab-content hidden" id="tab-history">
+  <div class="list-bar">
+    <span class="list-count" id="historyCountLabel">0 completed</span>
+    <button class="text-btn danger" id="btnClearHistory">Clear</button>
+  </div>
+  <ul class="item-list" id="historyList" role="list">
+    <li class="empty-state" id="historyEmpty">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3.5 2"/>
+        </svg>
+      </div>
+      <p class="empty-title">No history yet</p>
+      <p class="empty-sub">Completed generations appear here</p>
+    </li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════════ TAB: SETTINGS ════════════════════════ -->
+<div class="tab-content hidden" id="tab-settings">
+  <div class="settings-scroll">
+
+    <section class="setting-section">
+      <h3 class="section-title">Generation</h3>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Submit route</span>
+          <span class="setting-desc">DOM drives the site; API calls Flow directly</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="engineMode">
+            <option value="browser">DOM (drive site)</option>
+            <option value="api">API (direct)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Auto-create project</span>
+          <span class="setting-desc">Start a Flow project when none is open</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoCreateProject" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Videos per task</span>
+          <span class="setting-desc">Outputs for each video / frame prompt</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="videosPerTask">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Video ratio</span>
+          <span class="setting-desc">Aspect ratio for videos</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="videoRatio">
+            <option value="landscape">Landscape (16:9)</option>
+            <option value="portrait">Portrait (9:16)</option>
+            <option value="square">Square (1:1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Video resolution</span>
+          <span class="setting-desc">Quality in Flow's panel (if available)</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="videoResolution"></select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Images per task</span>
+          <span class="setting-desc">Repeats each prompt this many times as separate clean generations, so every image downloads correctly</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="imagesPerTask">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="15">15</option><option value="20">20</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Parallel jobs</span>
+          <span class="setting-desc">Run this many Flow tabs at once to speed through the queue</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="concurrency">
+            <option value="1">1 (single tab)</option>
+            <option value="2">2 tabs</option>
+            <option value="3">3 tabs</option>
+            <option value="4">4 tabs</option>
+            <option value="5">5 tabs</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Image ratio</span>
+          <span class="setting-desc">Aspect ratio for images</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="imageRatio">
+            <option value="landscape">Landscape (16:9)</option>
+            <option value="portrait">Portrait (9:16)</option>
+            <option value="square">Square (1:1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Image resolution</span>
+          <span class="setting-desc">Quality in Flow's panel (if available)</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="imageResolution"></select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Return silent videos</span>
+          <span class="setting-desc">Keep the video if audio generation fails</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="returnSilentVideos" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <h3 class="section-title">Automation</h3>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Theme</span>
+          <span class="setting-desc">Use browser theme or override it</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="themeMode">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Delay between runs</span>
+          <span class="setting-desc">Wait before starting the next item</span>
+        </div>
+        <div class="setting-ctrl">
+          <input type="range" id="delayRange" min="1000" max="30000" step="500" value="3000" />
+          <span class="range-val" id="delayVal">3s</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Max retries</span>
+          <span class="setting-desc">Auto-retry failed generations</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="maxRetries">
+            <option value="0">None</option>
+            <option value="1">1×</option>
+            <option value="2" selected>2×</option>
+            <option value="3">3×</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Generation timeout</span>
+          <span class="setting-desc">Give up if stuck longer than this</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="waitTimeout">
+            <option value="120000">2 min</option>
+            <option value="300000" selected>5 min</option>
+            <option value="600000">10 min</option>
+            <option value="900000">15 min</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <h3 class="section-title">Model fallback</h3>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Auto-switch models</span>
+          <span class="setting-desc">On repeated stuck/failed image generations, move down the chain below</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="modelFallbackEnabled" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Attempts per model</span>
+          <span class="setting-desc">Retries on the same model before switching to the next one</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="attemptsPerModel">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="3" selected>3×</option>
+            <option value="4">4×</option>
+            <option value="5">5×</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Image model chain</span>
+          <span class="setting-desc">In order, first → last. Use the exact names Flow shows in its model menu.</span>
+        </div>
+        <div class="setting-ctrl">
+          <input type="text" class="s-input" id="imageModelChain" style="width:100%" value="Nano Banana Pro, Nano Banana 2, Nano Banana 2 Lite" />
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Pause when a prompt exhausts every model</span>
+          <span class="setting-desc">Stops the whole queue instead of skipping it silently, so you can resolve and resume</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="pauseOnExhausted" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <h3 class="section-title">Downloads</h3>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Auto-download</span>
+          <span class="setting-desc">Save files when generation completes</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoDownload" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-name">Filename style</span>
+          <span class="setting-desc">How output files are named</span>
+        </div>
+        <div class="setting-ctrl">
+          <select class="s-select" id="namingConvention">
+            <option value="timestamp-prompt">Timestamp + prompt</option>
+            <option value="prompt">Prompt only</option>
+            <option value="sequence">Sequence #</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <h3 class="section-title">Usage <span class="usage-sub">· on this device only</span></h3>
+      <div class="usage-grid" id="usageGrid"></div>
+      <div class="usage-bars" id="usageBars"></div>
+      <div class="usage-foot">
+        <span class="usage-note">Local stats — nothing is uploaded.</span>
+        <button class="text-btn danger" id="btnResetAnalytics" type="button">Reset stats</button>
+      </div>
+    </section>
+
+    <section class="setting-section about-section">
+      <div class="about-row">
+        <span class="logo-mark logo-mark-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="url(#about-g)" stroke="url(#about-g)" stroke-width="0.5" stroke-linejoin="round"/><defs><linearGradient id="about-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs></svg>
+        </span>
+        <span class="about-name">Hukam Flow</span>
+        <span class="about-version">private build</span>
+      </div>
+      <p class="about-desc">Waleed's private batch automation for <a href="https://labs.google/flow" target="_blank">Google Flow</a> AI generation. Open the site, add prompts, and let it run the queue hands-free.</p>
+    </section>
+
+  </div>
+</div>
+
+<!-- ─── Edit queue item modal ─── -->
+<div class="modal-overlay hidden" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Edit Prompt</span>
+      <button class="icon-btn" id="btnCloseEdit" title="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <textarea class="modal-textarea" id="editTextarea" rows="5" placeholder="Prompt text…"></textarea>
+    <div class="modal-foot">
+      <select class="s-select" id="editModeSelect">
+        <option value="text-to-video">Text → Video</option>
+        <option value="text-to-image">Text → Image</option>
+        <option value="frame-to-video">Frame → Video</option>
+      </select>
+      <select class="s-select" id="editModelSelect"></select>
+      <button class="primary-btn" id="btnConfirmEdit"><span>Save</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Bulk import modal ─── -->
+<div class="modal-overlay hidden" id="bulkModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Bulk Import</span>
+      <button class="icon-btn" id="btnCloseBulk" title="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <p class="modal-hint">One prompt per line. Lines starting with <code>#</code> are ignored.</p>
+    <textarea class="modal-textarea" id="bulkTextarea" rows="9" placeholder="A sunset over the ocean&#10;A neon city at night&#10;# This line is a comment"></textarea>
+    <div class="modal-foot">
+      <select class="s-select" id="bulkModeSelect">
+        <option value="text-to-video">Text → Video</option>
+        <option value="text-to-image">Text → Image</option>
+        <option value="frame-to-video">Frame → Video</option>
+      </select>
+      <select class="s-select" id="bulkModelSelect"></select>
+      <button class="primary-btn" id="btnConfirmBulk"><span>Add All</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Setup guide modal ─── -->
+<div class="modal-overlay hidden" id="guideModal">
+  <div class="modal guide-modal">
+    <div class="modal-head">
+      <span class="modal-title">📌 Setup Guide</span>
+      <button class="icon-btn" id="btnCloseGuide" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <div class="guide-body">
+      <section class="guide-section">
+        <div class="guide-section-title">Get started in 5 steps</div>
+        <ol class="guide-steps">
+          <li>Open <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow ↗</a> and sign in.</li>
+          <li>Open or create a project — the URL should contain <code>/project/</code>.</li>
+          <li>In Hukam Flow, pick a mode, type a prompt, and hit <b>Add</b>. Use <b>Bulk</b> to paste many at once.</li>
+          <li>Press <b>Run&nbsp;Queue</b>.</li>
+          <li>Hukam Flow switches the model, types each prompt, presses Enter, and auto-downloads the results.</li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <div class="guide-section-title">Good to know</div>
+        <ul class="guide-notes">
+          <li><span class="guide-ico">🔒</span><span>You'll see <b>“Hukam Flow started debugging this browser.”</b> That's normal — it's how Hukam Flow drives Flow. Don't click <b>Cancel</b>.</span></li>
+          <li><span class="guide-ico">⬇️</span><span>Results save automatically. Toggle it in <b>Settings → Auto-download</b>.</span></li>
+          <li><span class="guide-ico">⏹️</span><span>The banner clears when the queue finishes or you press <b>Stop</b>.</span></li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <div class="guide-section-title">If something doesn't work</div>
+        <ul class="guide-notes">
+          <li><span class="guide-ico">🔄</span><span>Reload the Flow tab, then run again.</span></li>
+          <li><span class="guide-ico">✅</span><span>Make sure a <b>project is open</b> and you're <b>signed in</b>.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="guide-foot">
+      <label class="guide-check"><input type="checkbox" id="guideDontShow" /> <span>Don't show again</span></label>
+      <button class="primary-btn" id="btnGuideOk">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── "Flow only" dialog ─── -->
+<div class="modal-overlay hidden" id="flowModal">
+  <div class="modal flow-modal">
+    <div class="flow-modal-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <path d="M15 3h6v6"/><path d="M10 14L21 3"/>
+      </svg>
+    </div>
+    <span class="modal-title flow-modal-title">This extension works on Flow only</span>
+    <p class="flow-modal-text">Click the button below to open <b>labs.google/fx/tools/flow</b>, then run your queue there.</p>
+    <div class="flow-modal-actions">
+      <button class="ghost-btn flow-close-btn" id="btnCloseFlowModal">Close</button>
+      <button class="primary-btn" id="btnOpenFlow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        Open Flow
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Confirm dialog (replaces window.confirm) ─── -->
+<div class="modal-overlay hidden" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon" id="confirmIcon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    </div>
+    <span class="modal-title confirm-title" id="confirmTitle">Are you sure?</span>
+    <p class="confirm-text" id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="ghost-btn confirm-cancel" id="confirmCancel">Cancel</button>
+      <button class="primary-btn" id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Log strip ─── -->
+<div class="log-strip" id="logStrip"></div>
+
+<script src="sidepanel.js?v=11"></script>
+</body>
+</html>

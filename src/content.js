@@ -7,6 +7,7 @@
   script.src = chrome.runtime.getURL('src/page-hook.js');
   script.async = false;
   script.onload = () => script.remove();
+  script.onerror = () => script.remove();
   (document.head || document.documentElement).appendChild(script);
 
   // Minimal message listener for health checks

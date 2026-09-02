@@ -772,16 +772,25 @@ document.getElementById('confirmOk').addEventListener('click', () => closeConfir
 document.getElementById('confirmCancel').addEventListener('click', () => closeConfirm(false));
 confirmModal.addEventListener('click', e => { if (e.target === confirmModal) closeConfirm(false); });
 
-document.getElementById('btnClearDone').addEventListener('click', () => send('CLEAR_DONE'));
+document.getElementById('btnClearDone').addEventListener('click', () => {
+  send('CLEAR_DONE');
+  showLog('Cleared completed items');
+});
 document.getElementById('btnClearQueue').addEventListener('click', async () => {
   const pending = appState.queue.filter(i => i.status === 'pending').length;
   if (!pending) { showLog('No pending items to clear', 'warn'); return; }
-  if (await confirmDialog({ title: 'Clear queue?', message: `Remove ${pending} pending item${pending !== 1 ? 's' : ''} from the queue?`, confirmText: 'Clear all', danger: true })) send('CLEAR_QUEUE');
+  if (await confirmDialog({ title: 'Clear queue?', message: `Remove ${pending} pending item${pending !== 1 ? 's' : ''} from the queue?`, confirmText: 'Clear all', danger: true })) {
+    send('CLEAR_QUEUE');
+    showLog('Queue cleared');
+  }
 });
 document.getElementById('btnClearHistory').addEventListener('click', async () => {
   if (!appState.history.length) { showLog('History is already empty', 'warn'); return; }
   const n = appState.history.length;
-  if (await confirmDialog({ title: 'Clear history?', message: `Delete all ${n} completed item${n !== 1 ? 's' : ''}? This can't be undone.`, confirmText: 'Clear history', danger: true })) send('CLEAR_HISTORY');
+  if (await confirmDialog({ title: 'Clear history?', message: `Delete all ${n} completed item${n !== 1 ? 's' : ''}? This can't be undone.`, confirmText: 'Clear history', danger: true })) {
+    send('CLEAR_HISTORY');
+    showLog('History cleared');
+  }
 });
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────

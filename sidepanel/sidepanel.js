@@ -824,10 +824,10 @@ document.getElementById('delayRange').addEventListener('change', e => {
   patchSettings({ delayBetween: Number(e.target.value) });
 });
 document.getElementById('maxRetries').addEventListener('change', e => {
-  patchSettings({ maxRetries: Number(e.target.value) });
+  patchSettings({ maxRetries: Math.max(0, parseInt(e.target.value) || 0) });
 });
 document.getElementById('waitTimeout').addEventListener('change', e => {
-  patchSettings({ waitTimeout: Number(e.target.value) });
+  patchSettings({ waitTimeout: Math.max(0, parseInt(e.target.value) || 0) });
 });
 document.getElementById('autoDownload').addEventListener('change', e => {
   patchSettings({ autoDownload: e.target.checked });
@@ -841,7 +841,7 @@ document.getElementById('modelFallbackEnabled').addEventListener('change', e => 
   patchSettings({ modelFallbackEnabled: e.target.checked });
 });
 document.getElementById('attemptsPerModel').addEventListener('change', e => {
-  patchSettings({ attemptsPerModel: Number(e.target.value) });
+  patchSettings({ attemptsPerModel: Math.max(1, parseInt(e.target.value) || 1) });
 });
 document.getElementById('imageModelChain').addEventListener('change', e => {
   const chain = e.target.value.split(',').map(s => s.trim()).filter(Boolean);

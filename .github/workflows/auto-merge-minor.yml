@@ -1,0 +1,29 @@
+name: Auto-merge Minor
+on:
+  pull_request:
+    types:
+      - labeled
+      - synchronize
+      - opened
+      - reopened
+
+jobs:
+  auto-merge:
+    if: contains(github.event.pull_request.labels.*.name, 'auto-safe')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify build (Zip Extension)
+        run: |
+          mkdir -p dist
+          zip -r dist/hukam-flow.zip manifest.json icons sidepanel src
+          unzip -t dist/hukam-flow.zip
+
+      - name: Auto-merge PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge "${{ github.event.pull_request.number }}" --auto --squash

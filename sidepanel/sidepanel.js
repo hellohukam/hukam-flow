@@ -8,7 +8,7 @@ let port = null;
 function connect() {
   port = chrome.runtime.connect({ name: 'autoflow-panel' });
   port.onMessage.addListener(handleMessage);
-  port.onDisconnect.addListener(() => { port = null; setTimeout(connect, 1000); });
+  port.onDisconnect.addListener(() => { console.warn('[AutoFlow Panel] Port disconnected, reconnecting...'); port = null; setTimeout(connect, 1000); });
   send('GET_STATE');
   send('GET_MODELS');
   send('GET_ANALYTICS');

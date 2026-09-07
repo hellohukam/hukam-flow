@@ -899,9 +899,19 @@ themeMedia.addEventListener('change', () => {
   if ((appState.settings?.theme || 'system') === 'system') renderTheme();
 });
 
+let _settingsPatchTimeout = null;
+let _pendingSettingsPatch = {};
+
 function patchSettings(patch) {
   appState.settings = { ...appState.settings, ...patch };
-  send('UPDATE_SETTINGS', patch);
+  _pendingSettingsPatch = { ..._pendingSettingsPatch, ...patch };
+
+  if (_settingsPatchTimeout) clearTimeout(_settingsPatchTimeout);
+  _settingsPatchTimeout = setTimeout(() => {
+    send('UPDATE_SETTINGS', _pendingSettingsPatch);
+    _pendingSettingsPatch = {};
+    _settingsPatchTimeout = null;
+  }, 300);
 }
 
 // ─── Usage analytics (local, on-device) ────────────────────────────────────────

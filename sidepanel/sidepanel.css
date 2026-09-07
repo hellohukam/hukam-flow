@@ -910,7 +910,7 @@ body.is-running .run-btn-sheen { animation: sheen 2.6s var(--ease) infinite; }
 .qi-status.running { background: var(--iris-tint); color: var(--iris-bright); }
 .qi-status.done    { background: var(--ok-tint); color: var(--ok); }
 .qi-status.error   { background: var(--err-tint); color: var(--err-text); }
-.qi-status.skipped { color: var(--text-mut); }
+.qi-status.skipped { background: var(--input-2); color: var(--text-mut); }
 .running-dot {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--iris);

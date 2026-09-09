@@ -266,7 +266,7 @@ function buildQueueItem(item) {
        </button>` : '';
 
   const thumbHTML = item.referenceImageDataUrl
-    ? `<img class="qi-thumb" src="${item.referenceImageDataUrl}" alt="" />`
+    ? `<img class="qi-thumb" src="${item.referenceImageDataUrl}" alt="Reference image thumbnail" />`
     : '';
 
   li.innerHTML = `

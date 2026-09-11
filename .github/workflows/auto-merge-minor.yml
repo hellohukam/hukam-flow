@@ -1,0 +1,24 @@
+name: Auto-merge Minor Updates
+on:
+  pull_request:
+    types: [labeled, synchronize, opened, reopened]
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.labels.*.name, 'auto-safe')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Verify Packaging
+        run: |
+          mkdir -p dist
+          zip -r dist/hukam-flow.zip manifest.json icons sidepanel src
+          zip -T dist/hukam-flow.zip
+
+      - name: Auto-merge PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge --auto --squash "$GITHUB_HEAD_REF"

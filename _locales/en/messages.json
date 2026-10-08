@@ -1,0 +1,544 @@
+{
+   "acceptTermsAnd": {
+      "message": "and"
+   },
+   "acceptTermsPrefix": {
+      "message": "I accept the"
+   },
+   "appSubtitle": {
+      "message": "AI Workflow Automator"
+   },
+   "appTitle": {
+      "message": "Hukam Flow"
+   },
+   "autoModeDesc": {
+      "message": "Auto-download when ready + Automatic retry on failures"
+   },
+   "autoModeLabel": {
+      "message": "Auto Mode"
+   },
+   "autoModeOff": {
+      "message": "OFF"
+   },
+   "autoModeOn": {
+      "message": "ON"
+   },
+   "autoModeWarningCancel": {
+      "message": "Cancel"
+   },
+   "autoModeWarningConfirm": {
+      "message": "I understand, start"
+   },
+   "autoModeWarningText": {
+      "message": "Each prompt uses 1 credit per generation. Failed prompts will be automatically retried. Make sure your prompts are correct before starting."
+   },
+   "autoModeWarningTitle": {
+      "message": "⚠️ Important - Auto Mode"
+   },
+   "btnApplyUpdate": {
+      "message": "Apply Update"
+   },
+   "btnBackToLogin": {
+      "message": "← Back to login"
+   },
+   "btnCheckUpdates": {
+      "message": "Check for Updates"
+   },
+   "btnCheckout": {
+      "message": "Start Free Trial"
+   },
+   "btnClearLogs": {
+      "message": "Clear"
+   },
+   "btnDifferentAccount": {
+      "message": "Use different account"
+   },
+   "btnDownload": {
+      "message": "💾 Download All"
+   },
+   "btnDownloadSettings": {
+      "message": "Change downloads location"
+   },
+   "btnEmergencyDownload": {
+      "message": "🚨 Emergency Download"
+   },
+   "btnGoToStore": {
+      "message": "Go to Chrome Web Store"
+   },
+   "btnLater": {
+      "message": "Later"
+   },
+   "btnLogin": {
+      "message": "Login"
+   },
+   "btnLogout": {
+      "message": "Logout"
+   },
+   "btnManageSubscription": {
+      "message": "⚙️ Manage Subscription"
+   },
+   "btnNewSession": {
+      "message": "🔄 New Session"
+   },
+   "btnPause": {
+      "message": "⏸️ Pause"
+   },
+   "btnRegister": {
+      "message": "Register"
+   },
+   "btnRelogin": {
+      "message": "Login Again"
+   },
+   "btnResume": {
+      "message": "▶️ Resume"
+   },
+   "btnSendReset": {
+      "message": "Send Reset Link"
+   },
+   "btnStart": {
+      "message": "🚀 Start Automation"
+   },
+   "btnStartAuto": {
+      "message": "🤖 Start Auto"
+   },
+   "btnStop": {
+      "message": "⏹️ Stop"
+   },
+   "btnSubscribe": {
+      "message": "Subscribe Now"
+   },
+   "btnSupportDiscord": {
+      "message": "💬 Support (Discord)"
+   },
+   "btnUpgradeNow": {
+      "message": "Subscribe Now"
+   },
+   "carouselBadge": {
+      "message": "🎁 EXCLUSIVE TOOLS"
+   },
+   "carouselCta": {
+      "message": "Access →"
+   },
+   "checkoutDesc": {
+      "message": "Try everything for 3 days. Only charges after."
+   },
+   "checkoutError": {
+      "message": "Error creating checkout"
+   },
+   "checkoutNote": {
+      "message": "💳 Card required to activate only. No charge for the first 3 days. Cancel anytime."
+   },
+   "checkoutOpened": {
+      "message": "Checkout opened in new tab"
+   },
+   "checkoutTitle": {
+      "message": "🎉 3 Days Free to Try!"
+   },
+   "completed": {
+      "message": "Completed"
+   },
+   "confirmNewSession": {
+      "message": "Are you sure you want to start a new session? Current data will be lost."
+   },
+   "confirmStop": {
+      "message": "Are you sure you want to stop the automation?"
+   },
+   "creatingCheckout": {
+      "message": "Creating checkout..."
+   },
+   "downloadCompleted": {
+      "message": "Downloads completed!"
+   },
+   "downloadFailed": {
+      "message": "Some downloads failed"
+   },
+   "downloadStarted": {
+      "message": "Download started..."
+   },
+   "errorAcceptTerms": {
+      "message": "Accept the terms to continue"
+   },
+   "errorEmailExists": {
+      "message": "This email is already registered."
+   },
+   "errorEmailInvalid": {
+      "message": "Please enter a valid email"
+   },
+   "errorEmailRequired": {
+      "message": "Please enter your email"
+   },
+   "errorEnterEmail": {
+      "message": "Enter your email"
+   },
+   "errorFillFields": {
+      "message": "Fill in all fields"
+   },
+   "errorInvalidCredentials": {
+      "message": "Invalid email or password"
+   },
+   "errorInvalidEmail": {
+      "message": "Invalid email"
+   },
+   "errorLicenseExpired": {
+      "message": "Your license has expired. Please renew to continue."
+   },
+   "errorLicenseInvalid": {
+      "message": "Invalid license. Please login again."
+   },
+   "errorNetworkError": {
+      "message": "Connection error. Please try again."
+   },
+   "errorNoPrompts": {
+      "message": "Please enter at least one prompt"
+   },
+   "errorNotOnFlow": {
+      "message": "Please open Google Flow first"
+   },
+   "errorPasswordMin": {
+      "message": "Password must be at least 6 characters"
+   },
+   "errorPasswordRequired": {
+      "message": "Please enter your password"
+   },
+   "errorPasswordTooShort": {
+      "message": "Password must be at least 6 characters"
+   },
+   "errorSendReset": {
+      "message": "Error sending email"
+   },
+   "errorTrialAlreadyUsed": {
+      "message": "You have already used the trial period"
+   },
+   "errorUnknown": {
+      "message": "Unknown error"
+   },
+   "estimatedTime": {
+      "message": "Estimated time"
+   },
+   "extDescription": {
+      "message": "Automate prompt batching, workflow queue execution, and media downloading on Google Flow."
+   },
+   "extName": {
+      "message": "Hukam Flow — Batch Automation for Google Flow"
+   },
+   "failedMissing": {
+      "message": "Failed/Missing"
+   },
+   "feature1": {
+      "message": "✓ Unlimited prompt automation"
+   },
+   "feature2": {
+      "message": "✓ Batch video downloads"
+   },
+   "feature3": {
+      "message": "✓ Background processing"
+   },
+   "feature4": {
+      "message": "✓ Cancel anytime"
+   },
+   "forgotPassword": {
+      "message": "Forgot password?"
+   },
+   "helpDownloadBtn": {
+      "message": "Solution"
+   },
+   "helpDownloadDesc": {
+      "message": "If downloads don't start"
+   },
+   "helpDownloadTitle": {
+      "message": "Download issues?"
+   },
+   "helpQuickBtn": {
+      "message": "View Guide"
+   },
+   "helpQuickDesc": {
+      "message": "Quick start guide"
+   },
+   "labelAutoMode": {
+      "message": "Auto Mode"
+   },
+   "labelDaysRemaining": {
+      "message": "Days remaining"
+   },
+   "labelDelay": {
+      "message": "Delay between prompts (seconds)"
+   },
+   "labelFolder": {
+      "message": "Download folder"
+   },
+   "labelPhase": {
+      "message": "Phase"
+   },
+   "labelPrompts": {
+      "message": "Prompts (one per line)"
+   },
+   "labelValidUntil": {
+      "message": "Valid until"
+   },
+   "lblDelay": {
+      "message": "Delay between prompts"
+   },
+   "lblDelayUnit": {
+      "message": "seconds"
+   },
+   "lblLicense": {
+      "message": "License"
+   },
+   "lblLicenseDaysLeft": {
+      "message": "days left"
+   },
+   "lblLicenseExpired": {
+      "message": "Expired"
+   },
+   "lblLicenseValid": {
+      "message": "Valid until"
+   },
+   "lblLogs": {
+      "message": "Logs"
+   },
+   "lblPrompts": {
+      "message": "Prompts"
+   },
+   "lblPromptsPlaceholder": {
+      "message": "Paste your prompts here (one per line)..."
+   },
+   "loggingIn": {
+      "message": "Logging in..."
+   },
+   "loginButton": {
+      "message": "Sign In"
+   },
+   "loginEmail": {
+      "message": "Email"
+   },
+   "loginEmailPlaceholder": {
+      "message": "your@email.com"
+   },
+   "loginError": {
+      "message": "Login error"
+   },
+   "loginInvalid": {
+      "message": "Invalid email or password"
+   },
+   "loginPassword": {
+      "message": "Password"
+   },
+   "loginPasswordPlaceholder": {
+      "message": "••••••••"
+   },
+   "logoutButton": {
+      "message": "Logout"
+   },
+   "logsTitle": {
+      "message": "Logs"
+   },
+   "needHelp": {
+      "message": "Need help?"
+   },
+   "noMediaToDownload": {
+      "message": "No media to download"
+   },
+   "openingPortal": {
+      "message": "Opening portal..."
+   },
+   "passwordRequirements": {
+      "message": "Min. 6 characters"
+   },
+   "phaseCompleted": {
+      "message": "completed"
+   },
+   "phaseDownloading": {
+      "message": "downloading"
+   },
+   "phaseError": {
+      "message": "error"
+   },
+   "phaseLabel": {
+      "message": "Phase: $1$",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "phaseMapping": {
+      "message": "mapping"
+   },
+   "phasePaused": {
+      "message": "paused"
+   },
+   "phaseReady": {
+      "message": "ready"
+   },
+   "phaseRetrying": {
+      "message": "retrying"
+   },
+   "phaseSending": {
+      "message": "sending"
+   },
+   "pillActive": {
+      "message": "ACTIVE"
+   },
+   "privacyLink": {
+      "message": "Privacy Policy"
+   },
+   "progressFormat": {
+      "message": "Sent: $1$/$2$ • Ready: $3$ • Downloaded: $4$",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "progressLabel": {
+      "message": "Progress"
+   },
+   "progressOf": {
+      "message": "of"
+   },
+   "promptsPlaceholder": {
+      "message": "Paste your prompts here, one per line..."
+   },
+   "registering": {
+      "message": "Registering..."
+   },
+   "remainingTime": {
+      "message": "Remaining time"
+   },
+   "resetEmailSent": {
+      "message": "Email sent! Check your inbox."
+   },
+   "resetPasswordDesc": {
+      "message": "Enter your email to receive a reset link."
+   },
+   "resetPasswordTitle": {
+      "message": "Reset Password"
+   },
+   "sending": {
+      "message": "Sending..."
+   },
+   "sessionCleared": {
+      "message": "Session cleared"
+   },
+   "sessionErrorDesc": {
+      "message": "You've been logged in from another device. Please login again."
+   },
+   "sessionErrorTitle": {
+      "message": "Session Ended"
+   },
+   "statsDownloaded": {
+      "message": "downloaded"
+   },
+   "statsMediaMapped": {
+      "message": "ready"
+   },
+   "statsPromptsSent": {
+      "message": "sent"
+   },
+   "statusComplete": {
+      "message": "Complete"
+   },
+   "statusCompleted": {
+      "message": "Completed!"
+   },
+   "statusDefault": {
+      "message": "Ready to start"
+   },
+   "statusError": {
+      "message": "Error"
+   },
+   "statusIdle": {
+      "message": "Waiting..."
+   },
+   "statusPaused": {
+      "message": "Paused"
+   },
+   "statusRunning": {
+      "message": "Running..."
+   },
+   "statusTitle": {
+      "message": "Status"
+   },
+   "successLogin": {
+      "message": "Login successful!"
+   },
+   "successRegister": {
+      "message": "Account created successfully!"
+   },
+   "supportDiscord": {
+      "message": "💬 Support (Discord)"
+   },
+   "tabLogin": {
+      "message": "Login"
+   },
+   "tabRegister": {
+      "message": "Register"
+   },
+   "termsLink": {
+      "message": "Terms of Use"
+   },
+   "toolPromptFlow": {
+      "message": "PromptFlow Pro"
+   },
+   "toolPromptFlowDesc": {
+      "message": "Generate synced prompts from audio for VEO and Nano Banana"
+   },
+   "toolVideoMerger": {
+      "message": "Video Merger"
+   },
+   "toolVideoMergerDesc": {
+      "message": "Merge all videos/images from Hukam Flow in seconds"
+   },
+   "toolViralFinder": {
+      "message": "Viral Finder"
+   },
+   "toolViralFinderDesc": {
+      "message": "Discover NEW channels that are going viral now"
+   },
+   "toolVoiceGenerator": {
+      "message": "AI Voice Generator"
+   },
+   "toolVoiceGeneratorDesc": {
+      "message": "+400 voices in 70 languages with instant preview"
+   },
+   "trialExpiredDesc": {
+      "message": "Your trial period has ended. Subscribe to continue using."
+   },
+   "trialExpiredTitle": {
+      "message": "Trial Period Expired"
+   },
+   "updateAvailableTitle": {
+      "message": "🔄 New version available!"
+   },
+   "updateInstructions": {
+      "message": "Click the button below to update."
+   },
+   "updateReadyTitle": {
+      "message": "🎉 New version $VERSION$ ready!",
+      "placeholders": {
+         "version": {
+            "content": "$1"
+         }
+      }
+   },
+   "validUntil": {
+      "message": "Valid until: $1$ • $2$ days left",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   }
+}

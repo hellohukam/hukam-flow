@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hukam Flow</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-main">
+      <div class="header-brand">
+        <div class="logo-box">
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#brandGradient)" />
+            <defs>
+              <linearGradient id="brandGradient" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a855f7" />
+                <stop offset="0.5" stop-color="#6366f1" />
+                <stop offset="1" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h2 data-i18n="appTitle">Hukam Flow</h2>
+          <p class="subtitle" data-i18n="appSubtitle">AI Workflow Automator</p>
+        </div>
+      </div>
+      <div class="header-status-badge">
+        <span class="live-dot"></span>
+        <span class="badge-text">READY</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP PRINCIPAL (DIRECT ACCESS) -->
+  <main id="appBox">
+    <div class="card card-hero">
+      <!-- AUTO MODE TOGGLE - MODERN -->
+      <div class="auto-mode-toggle" id="autoModeToggleWrapper">
+        <div class="auto-mode-left">
+          <div class="auto-mode-icon-wrap">🤖</div>
+          <div class="auto-mode-meta">
+            <div class="auto-mode-title-row">
+              <span class="auto-mode-label" data-i18n="labelAutoMode">Auto Mode</span>
+              <span class="auto-mode-pill">SMART</span>
+            </div>
+            <p class="auto-mode-desc" id="autoModeDesc" data-i18n="autoModeDesc">Auto-download when ready + Automatic retry on failures</p>
+          </div>
+        </div>
+        <button type="button" class="toggle-switch active" id="autoModeBtn" aria-label="Toggle Auto Mode">
+          <span class="toggle-slider"></span>
+          <span class="toggle-text" id="autoModeStatus">ON</span>
+        </button>
+      </div>
+      <input type="checkbox" id="autoModeToggle" style="display:none;" checked />
+
+      <!-- ESTIMATED TIME HUD -->
+      <div id="estimatedTimeSection" class="estimated-time-section" style="display:none;">
+        <div class="time-display">
+          <span class="time-icon">⏱️</span>
+          <span class="time-label" id="timeLabel" data-i18n="estimatedTime">Estimated time:</span>
+          <span id="estimatedTimeValue" class="time-value">--:--</span>
+          <span id="elapsedTime" class="time-elapsed" style="display:none;">00:00</span>
+        </div>
+        <div class="time-details">
+          <span id="progressMini" class="progress-mini"></span>
+        </div>
+      </div>
+
+      <!-- CONTROLS: DELAY & FOLDER -->
+      <div class="form-row">
+        <div class="form-group form-group-delay">
+          <label for="delay" data-i18n="labelDelay">Delay (seconds)</label>
+          <div class="input-container">
+            <input id="delay" type="number" min="3" max="120" value="20"/>
+            <span class="input-suffix">sec</span>
+          </div>
+        </div>
+
+        <div class="form-group form-group-folder">
+          <div class="label-with-action">
+            <label for="folderName" data-i18n="labelFolder">Download folder</label>
+            <button type="button" id="btnDownloadSettings" class="btn-text-link" data-i18n="btnDownloadSettings">Change</button>
+          </div>
+          <div class="input-container">
+            <input id="folderName" type="text" placeholder="flow-videos" />
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPTS TEXTAREA -->
+      <div class="form-group form-group-prompts">
+        <div class="label-with-action">
+          <label for="prompts" data-i18n="labelPrompts">Prompts (one per line)</label>
+          <span id="promptCount" class="prompt-count">0 prompts</span>
+        </div>
+        <textarea id="prompts" rows="7" data-i18n-placeholder="promptsPlaceholder" placeholder="Paste your prompts here, one per line..."></textarea>
+      </div>
+
+      <!-- MAIN ACTION BUTTONS -->
+      <div class="buttons buttons-primary">
+        <button id="btnStart" class="btn-primary" data-i18n="btnStart">Start Automation</button>
+        <button id="btnStop" class="btn-secondary btn-danger" data-i18n="btnStop">Stop</button>
+        <button id="btnDownload" class="btn-secondary btn-success" title="Download videos/images from current session. Detects which prompts failed." data-i18n="btnDownload">💾 Download</button>
+      </div>
+      
+      <!-- SECONDARY ACTION BUTTONS -->
+      <div class="buttons buttons-secondary">
+        <button id="btnNewSession" class="btn-secondary btn-neutral" title="Clear all data and start fresh" data-i18n="btnNewSession">🔄 New Session</button>
+        <button id="btnEmergencyDownload" class="btn-secondary btn-warning btn-small-text" title="Emergency download - Downloads ALL media from page in sequential order. Use for any project or when automation fails." data-i18n="btnEmergencyDownload">🚨 Emergency Download</button>
+      </div>
+      
+      <!-- DOWNLOAD HELP GUIDE -->
+      <div class="download-help">
+        <details>
+          <summary data-i18n="helpDownloadTitle">💡 Which download button to use?</summary>
+          <div class="help-content">
+            <div class="help-item">
+              <span class="help-badge-success" data-i18n="helpDownloadBtn">💾 Download</span>
+              <p data-i18n="helpDownloadDesc">Use after sending prompts. Detects failures and keeps correct numbering (e.g., if prompt 3 failed, files are: 1, 2, 4, 5...)</p>
+            </div>
+            <div class="help-item">
+              <span class="help-badge-warning" data-i18n="helpQuickBtn">🚨 Emergency Download</span>
+              <p data-i18n="helpQuickDesc">Downloads everything in sequential order (1, 2, 3...). Use for any project or when automation fails.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- STATUS HUD -->
+      <div class="status-box">
+        <div class="status-top">
+          <span class="status-glow-dot"></span>
+          <div id="statusTitle" class="statusTitle" data-i18n="statusTitle">Status</div>
+        </div>
+        <div id="statusDesc" class="statusDesc" data-i18n="statusDefault">—</div>
+        <div id="meta" class="meta"></div>
+      </div>
+    </div>
+
+    <!-- FAILED PROMPTS SECTION (APPARATU SÓ QUANDO HÁ FALHAS) -->
+    <div id="failedPromptsSection" class="card failed-prompts-section" style="display:none;">
+      <div class="failed-header" id="failedHeader">
+        <div class="failed-title-wrap">
+          <span class="failed-icon">⚠️</span>
+          <span class="failed-title">Failed Prompts</span>
+        </div>
+        <button id="btnToggleFailedDetails" class="btn-toggle" aria-label="Toggle Failed Prompts">▼</button>
+      </div>
+      <div id="failedDetails" class="failed-details">
+        <div class="failed-numbers" id="failedNumbersList"></div>
+        <textarea id="failedPromptsText" class="failed-textarea" readonly placeholder="Failed prompts..."></textarea>
+        <div class="failed-actions">
+          <button id="btnCopyFailedPrompts" class="btn-copy">📋 Copy Prompts</button>
+          <button id="btnCopyFailedNumbers" class="btn-copy-numbers">📋 Copy Numbers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGS / TERMINAL CARD -->
+    <div class="card card-terminal">
+      <div class="terminal-header">
+        <div class="terminal-branding">
+          <span class="mac-dot dot-red"></span>
+          <span class="mac-dot dot-yellow"></span>
+          <span class="mac-dot dot-green"></span>
+          <span class="terminal-title" data-i18n="logsTitle">Logs</span>
+        </div>
+        <button id="btnClearLogs" class="btn-ghost" data-i18n="btnClearLogs">Clear</button>
+      </div>
+      <pre id="logs" class="logs"></pre>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="footer-brand">Hukam Flow</span>
+      <span class="footer-separator">•</span>
+      <span id="ffVersion" class="footer-version">v6.3.1</span>
+      <span class="footer-separator">•</span>
+      <span class="footer-badge">CORE STANDALONE</span>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

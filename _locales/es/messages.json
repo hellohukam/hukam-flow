@@ -1,0 +1,544 @@
+{
+   "acceptTermsAnd": {
+      "message": "y la"
+   },
+   "acceptTermsPrefix": {
+      "message": "Acepto los"
+   },
+   "appSubtitle": {
+      "message": "Automatizador de Flujos IA"
+   },
+   "appTitle": {
+      "message": "Hukam Flow"
+   },
+   "autoModeDesc": {
+      "message": "Descargar automáticamente cuando esté listo + Reintentar fallos automáticamente"
+   },
+   "autoModeLabel": {
+      "message": "Modo Auto"
+   },
+   "autoModeOff": {
+      "message": "OFF"
+   },
+   "autoModeOn": {
+      "message": "ON"
+   },
+   "autoModeWarningCancel": {
+      "message": "Cancelar"
+   },
+   "autoModeWarningConfirm": {
+      "message": "Entendido, iniciar"
+   },
+   "autoModeWarningText": {
+      "message": "Cada prompt usa 1 crédito por generación. Los prompts fallidos se reintentarán automáticamente. Asegúrate de que tus prompts sean correctos antes de comenzar."
+   },
+   "autoModeWarningTitle": {
+      "message": "⚠️ Importante - Modo Automático"
+   },
+   "btnApplyUpdate": {
+      "message": "Aplicar Actualización"
+   },
+   "btnBackToLogin": {
+      "message": "← Volver al inicio"
+   },
+   "btnCheckUpdates": {
+      "message": "Buscar Actualizaciones"
+   },
+   "btnCheckout": {
+      "message": "Iniciar Prueba Gratis"
+   },
+   "btnClearLogs": {
+      "message": "Limpiar"
+   },
+   "btnDifferentAccount": {
+      "message": "Usar otra cuenta"
+   },
+   "btnDownload": {
+      "message": "💾 Descargar Todo"
+   },
+   "btnDownloadSettings": {
+      "message": "Cambiar ubicación de descargas"
+   },
+   "btnEmergencyDownload": {
+      "message": "🚨 Descarga Emergencia"
+   },
+   "btnGoToStore": {
+      "message": "Ir a Chrome Web Store"
+   },
+   "btnLater": {
+      "message": "Después"
+   },
+   "btnLogin": {
+      "message": "Iniciar Sesión"
+   },
+   "btnLogout": {
+      "message": "Cerrar Sesión"
+   },
+   "btnManageSubscription": {
+      "message": "⚙️ Gestionar Suscripción"
+   },
+   "btnNewSession": {
+      "message": "🔄 Nueva Sesión"
+   },
+   "btnPause": {
+      "message": "⏸️ Pausar"
+   },
+   "btnRegister": {
+      "message": "Crear Cuenta"
+   },
+   "btnRelogin": {
+      "message": "Iniciar Sesión de Nuevo"
+   },
+   "btnResume": {
+      "message": "▶️ Continuar"
+   },
+   "btnSendReset": {
+      "message": "Enviar Enlace"
+   },
+   "btnStart": {
+      "message": "🚀 Iniciar Automatización"
+   },
+   "btnStartAuto": {
+      "message": "🤖 Iniciar Auto"
+   },
+   "btnStop": {
+      "message": "⏹️ Detener"
+   },
+   "btnSubscribe": {
+      "message": "Suscribirse Ahora"
+   },
+   "btnSupportDiscord": {
+      "message": "💬 Soporte (Discord)"
+   },
+   "btnUpgradeNow": {
+      "message": "Suscribirse Ahora"
+   },
+   "carouselBadge": {
+      "message": "🎁 HERRAMIENTAS EXCLUSIVAS"
+   },
+   "carouselCta": {
+      "message": "Acceder →"
+   },
+   "checkoutDesc": {
+      "message": "Prueba todo por 3 días. Solo cobra después."
+   },
+   "checkoutError": {
+      "message": "Error al crear checkout"
+   },
+   "checkoutNote": {
+      "message": "💳 Tarjeta requerida solo para activar. Sin cargo los primeros 3 días. Cancela cuando quieras."
+   },
+   "checkoutOpened": {
+      "message": "Checkout abierto en nueva pestaña"
+   },
+   "checkoutTitle": {
+      "message": "🎉 ¡3 Días Gratis para Probar!"
+   },
+   "completed": {
+      "message": "Completado"
+   },
+   "confirmNewSession": {
+      "message": "¿Estás seguro de que quieres iniciar una nueva sesión? Los datos actuales se perderán."
+   },
+   "confirmStop": {
+      "message": "¿Estás seguro de que quieres detener la automatización?"
+   },
+   "creatingCheckout": {
+      "message": "Creando checkout..."
+   },
+   "downloadCompleted": {
+      "message": "¡Descargas completadas!"
+   },
+   "downloadFailed": {
+      "message": "Algunas descargas fallaron"
+   },
+   "downloadStarted": {
+      "message": "Descarga iniciada..."
+   },
+   "errorAcceptTerms": {
+      "message": "Acepta los términos para continuar"
+   },
+   "errorEmailExists": {
+      "message": "Este correo ya está registrado."
+   },
+   "errorEmailInvalid": {
+      "message": "Por favor, ingresa un email válido"
+   },
+   "errorEmailRequired": {
+      "message": "Por favor, ingresa tu email"
+   },
+   "errorEnterEmail": {
+      "message": "Ingresa tu email"
+   },
+   "errorFillFields": {
+      "message": "Completa todos los campos"
+   },
+   "errorInvalidCredentials": {
+      "message": "Email o contraseña inválidos"
+   },
+   "errorInvalidEmail": {
+      "message": "Email inválido"
+   },
+   "errorLicenseExpired": {
+      "message": "Tu licencia ha expirado. Por favor, renuévala para continuar."
+   },
+   "errorLicenseInvalid": {
+      "message": "Licencia inválida. Por favor, inicia sesión de nuevo."
+   },
+   "errorNetworkError": {
+      "message": "Error de conexión. Intenta de nuevo."
+   },
+   "errorNoPrompts": {
+      "message": "Por favor, ingresa al menos un prompt"
+   },
+   "errorNotOnFlow": {
+      "message": "Por favor, abre Google Flow primero"
+   },
+   "errorPasswordMin": {
+      "message": "La contraseña debe tener al menos 6 caracteres"
+   },
+   "errorPasswordRequired": {
+      "message": "Por favor, ingresa tu contraseña"
+   },
+   "errorPasswordTooShort": {
+      "message": "La contraseña debe tener al menos 6 caracteres"
+   },
+   "errorSendReset": {
+      "message": "Error al enviar email"
+   },
+   "errorTrialAlreadyUsed": {
+      "message": "Ya has utilizado el período de prueba"
+   },
+   "errorUnknown": {
+      "message": "Error desconocido"
+   },
+   "estimatedTime": {
+      "message": "Tiempo estimado"
+   },
+   "extDescription": {
+      "message": "Automatiza la generación de video y contenido en Google Flow. Envía prompts por lotes y descarga medios automáticamente."
+   },
+   "extName": {
+      "message": "Hukam Flow — Automatización para Google Flow"
+   },
+   "failedMissing": {
+      "message": "Fallidos/Faltantes"
+   },
+   "feature1": {
+      "message": "✓ Automatización ilimitada de prompts"
+   },
+   "feature2": {
+      "message": "✓ Descarga de videos en lote"
+   },
+   "feature3": {
+      "message": "✓ Procesamiento en segundo plano"
+   },
+   "feature4": {
+      "message": "✓ Cancela cuando quieras"
+   },
+   "forgotPassword": {
+      "message": "¿Olvidaste tu contraseña?"
+   },
+   "helpDownloadBtn": {
+      "message": "Solución"
+   },
+   "helpDownloadDesc": {
+      "message": "Si las descargas no inician"
+   },
+   "helpDownloadTitle": {
+      "message": "¿Problemas con descarga?"
+   },
+   "helpQuickBtn": {
+      "message": "Ver Guía"
+   },
+   "helpQuickDesc": {
+      "message": "Guía de inicio rápido"
+   },
+   "labelAutoMode": {
+      "message": "Modo Automático"
+   },
+   "labelDaysRemaining": {
+      "message": "Días restantes"
+   },
+   "labelDelay": {
+      "message": "Retraso entre prompts (segundos)"
+   },
+   "labelFolder": {
+      "message": "Carpeta de descarga"
+   },
+   "labelPhase": {
+      "message": "Fase"
+   },
+   "labelPrompts": {
+      "message": "Prompts (uno por línea)"
+   },
+   "labelValidUntil": {
+      "message": "Válida hasta"
+   },
+   "lblDelay": {
+      "message": "Retraso entre prompts"
+   },
+   "lblDelayUnit": {
+      "message": "segundos"
+   },
+   "lblLicense": {
+      "message": "Licencia"
+   },
+   "lblLicenseDaysLeft": {
+      "message": "días restantes"
+   },
+   "lblLicenseExpired": {
+      "message": "Expirada"
+   },
+   "lblLicenseValid": {
+      "message": "Válida hasta"
+   },
+   "lblLogs": {
+      "message": "Logs"
+   },
+   "lblPrompts": {
+      "message": "Prompts"
+   },
+   "lblPromptsPlaceholder": {
+      "message": "Pega tus prompts aquí (uno por línea)..."
+   },
+   "loggingIn": {
+      "message": "Iniciando sesión..."
+   },
+   "loginButton": {
+      "message": "Iniciar Sesión"
+   },
+   "loginEmail": {
+      "message": "Email"
+   },
+   "loginEmailPlaceholder": {
+      "message": "tu@email.com"
+   },
+   "loginError": {
+      "message": "Error de inicio de sesión"
+   },
+   "loginInvalid": {
+      "message": "Email o contraseña inválidos"
+   },
+   "loginPassword": {
+      "message": "Contraseña"
+   },
+   "loginPasswordPlaceholder": {
+      "message": "••••••••"
+   },
+   "logoutButton": {
+      "message": "Cerrar Sesión"
+   },
+   "logsTitle": {
+      "message": "Logs"
+   },
+   "needHelp": {
+      "message": "¿Necesitas ayuda?"
+   },
+   "noMediaToDownload": {
+      "message": "No hay medios para descargar"
+   },
+   "openingPortal": {
+      "message": "Abriendo portal..."
+   },
+   "passwordRequirements": {
+      "message": "Mín. 6 caracteres"
+   },
+   "phaseCompleted": {
+      "message": "completado"
+   },
+   "phaseDownloading": {
+      "message": "descargando"
+   },
+   "phaseError": {
+      "message": "error"
+   },
+   "phaseLabel": {
+      "message": "Fase: $1$",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "phaseMapping": {
+      "message": "mapeando"
+   },
+   "phasePaused": {
+      "message": "pausado"
+   },
+   "phaseReady": {
+      "message": "listo"
+   },
+   "phaseRetrying": {
+      "message": "reintentando"
+   },
+   "phaseSending": {
+      "message": "enviando"
+   },
+   "pillActive": {
+      "message": "ACTIVO"
+   },
+   "privacyLink": {
+      "message": "Política de Privacidad"
+   },
+   "progressFormat": {
+      "message": "Enviados: $1$/$2$ • Listos: $3$ • Descargados: $4$",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         }
+      }
+   },
+   "progressLabel": {
+      "message": "Progreso"
+   },
+   "progressOf": {
+      "message": "de"
+   },
+   "promptsPlaceholder": {
+      "message": "Pega tus prompts aquí, uno por línea..."
+   },
+   "registering": {
+      "message": "Registrando..."
+   },
+   "remainingTime": {
+      "message": "Tiempo restante"
+   },
+   "resetEmailSent": {
+      "message": "¡Email enviado! Revisa tu bandeja de entrada."
+   },
+   "resetPasswordDesc": {
+      "message": "Ingresa tu email para recibir el enlace de restablecimiento."
+   },
+   "resetPasswordTitle": {
+      "message": "Restablecer Contraseña"
+   },
+   "sending": {
+      "message": "Enviando..."
+   },
+   "sessionCleared": {
+      "message": "Sesión limpiada"
+   },
+   "sessionErrorDesc": {
+      "message": "Has iniciado sesión en otro dispositivo. Por favor, inicia sesión de nuevo."
+   },
+   "sessionErrorTitle": {
+      "message": "Sesión Terminada"
+   },
+   "statsDownloaded": {
+      "message": "descargados"
+   },
+   "statsMediaMapped": {
+      "message": "listos"
+   },
+   "statsPromptsSent": {
+      "message": "enviados"
+   },
+   "statusComplete": {
+      "message": "Completo"
+   },
+   "statusCompleted": {
+      "message": "¡Completado!"
+   },
+   "statusDefault": {
+      "message": "Listo para iniciar"
+   },
+   "statusError": {
+      "message": "Error"
+   },
+   "statusIdle": {
+      "message": "Esperando..."
+   },
+   "statusPaused": {
+      "message": "Pausado"
+   },
+   "statusRunning": {
+      "message": "Ejecutando..."
+   },
+   "statusTitle": {
+      "message": "Estado"
+   },
+   "successLogin": {
+      "message": "¡Inicio de sesión exitoso!"
+   },
+   "successRegister": {
+      "message": "¡Cuenta creada exitosamente!"
+   },
+   "supportDiscord": {
+      "message": "💬 Soporte (Discord)"
+   },
+   "tabLogin": {
+      "message": "Iniciar Sesión"
+   },
+   "tabRegister": {
+      "message": "Crear Cuenta"
+   },
+   "termsLink": {
+      "message": "Términos de Uso"
+   },
+   "toolPromptFlow": {
+      "message": "PromptFlow Pro"
+   },
+   "toolPromptFlowDesc": {
+      "message": "Genera prompts sincronizados desde el audio para VEO y Nano Banana"
+   },
+   "toolVideoMerger": {
+      "message": "Video Merger"
+   },
+   "toolVideoMergerDesc": {
+      "message": "Une todos los videos/imágenes de Hukam Flow en segundos"
+   },
+   "toolViralFinder": {
+      "message": "Viral Finder"
+   },
+   "toolViralFinderDesc": {
+      "message": "Descubre canales NUEVOS que están viralizando ahora"
+   },
+   "toolVoiceGenerator": {
+      "message": "Generador de Voz IA"
+   },
+   "toolVoiceGeneratorDesc": {
+      "message": "+400 voces en 70 idiomas con vista previa instantánea"
+   },
+   "trialExpiredDesc": {
+      "message": "Tu período de prueba terminó. Suscríbete para continuar usando."
+   },
+   "trialExpiredTitle": {
+      "message": "Período de Prueba Expirado"
+   },
+   "updateAvailableTitle": {
+      "message": "🔄 ¡Nueva versión disponible!"
+   },
+   "updateInstructions": {
+      "message": "Haz clic en el botón de abajo para actualizar."
+   },
+   "updateReadyTitle": {
+      "message": "🎉 ¡Nueva versión $VERSION$ lista!",
+      "placeholders": {
+         "version": {
+            "content": "$1"
+         }
+      }
+   },
+   "validUntil": {
+      "message": "Válida hasta: $1$ • $2$ días restantes",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   }
+}

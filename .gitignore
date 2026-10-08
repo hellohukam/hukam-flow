@@ -1,6 +1,33 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Distribution & Package Archives
 dist/
 *.zip
+*.crx
+
+# Environment & Credentials
+.env
+.env.*
+*.key
+*.pem
+*.token
+
+# Operating System files
 .DS_Store
 Thumbs.db
-node_modules/
+desktop.ini
+
+# Editor & IDE artifacts
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+temp/
+tmp/
+chrome_test_*

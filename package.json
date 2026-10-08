@@ -1,0 +1,30 @@
+{
+  "name": "hukam-flow",
+  "version": "6.3.1",
+  "description": "Open-source browser workflow automation tool for batch generation, queue monitoring, and media downloads on Google Flow.",
+  "main": "background.js",
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "test": "node scripts/test.js",
+    "build": "node scripts/build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellohukam/hukam-flow.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "browser-automation",
+    "workflow-automation",
+    "ai-workflow",
+    "google-flow",
+    "manifest-v3",
+    "side-panel"
+  ],
+  "author": "hellohukam",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/hellohukam/hukam-flow/issues"
+  },
+  "homepage": "https://github.com/hellohukam/hukam-flow#readme"
+}
